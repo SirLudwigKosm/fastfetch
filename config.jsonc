@@ -1,0 +1,78 @@
+{ 
+//sirve para el editor nvim
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+ 
+  // ───────── 1. LOGO (columna izquierda) ─────────
+  "logo":
+{
+    "type": "file",                                   // leer el logo desde un archivo de texto
+    "source": "~/.config/fastfetch/arasaka.txt",      // ruta del archivo del logo
+    "color": { "1": "38;2;204;0;0" },                 // color 1 = rojo carmesí (RGB 204,0,0)
+    "padding": { "top": 1, "left": 2, "right": 4 }    // márgenes alrededor del logo
+},
+ 
+  // ───────── 2. ESTILO GLOBAL ─────────
+  "display":
+{
+    "separator": ": ",                                // texto entre la clave y el valor
+    "color": 
+    {
+      "keys": "38;2;204;0;0",                         // nombres (OS, KERNEL...) en carmesí
+      "title": "38;2;255;40;40",                      // título en rojo brillante
+      "output": "38;2;230;60;60",                     // valores en rojo claro
+      "separator": "38;2;110;0;0"                     // separador en rojo oscuro
+    },
+    // Los porcentajes los pasamos a tonos rojos
+    "percent": 
+    {
+      "color": 
+      {
+        "green": "38;2;230;60;60",
+        "yellow": "38;2;255;40;40",
+        "red": "38;2;255;0;0"
+      }
+    }
+},
+ 
+  // ───────── 3. MÓDULOS ─────────
+  // {#R;G;B} cambia el color del texto que sigue; {#} lo restablece
+  "modules":
+  [
+    // --- Cabecera (panel DEVICE_OVERVIEW de la imagen 1) ---
+    { "type": "custom", "format": "{#38;2;110;0;0}┌─────────────────────────────────────────┐{#}" },
+    { "type": "custom", "format": "{#38;2;255;40;40}  スマートフォン端末  [荒坂産業]{#}" },
+    { "type": "custom", "format": "{#38;2;110;0;0}├─────────────────────────────────────────┤{#}" },
+    { "type": "custom", "format": "{#38;2;255;40;40}  DEVICE_OVERVIEW:{#}" },
+    { "type": "custom", "format": "{#38;2;204;0;0}  --TERMINAL--{#}" },
+    { "type": "custom", "format": "{#38;2;204;0;0}  STATUS:   {#38;2;255;40;40}ONLINE{#}" },
+    { "type": "custom", "format": "{#38;2;204;0;0}  CATEGORY: {#38;2;255;40;40}MAINFRAME{#}" },
+ 
+    // --- Usuario actual ---
+    { "type": "title", "key": "  CURRENT_USER", "format": "{sirludwigkosm}@{kosm}" },
+    "break",                                          
+ 
+    // Informacion del Sistema 
+    { "type": "os",       "key": "  OS________" },
+    { "type": "kernel",   "key": "  KERNEL____" },
+    { "type": "uptime",   "key": "  UPTIME____" },
+    { "type": "packages", "key": "  PACKAGES__" },
+    { "type": "shell",    "key": "  SHELL_____" },
+    { "type": "wm",       "key": "  WM________" },
+    { "type": "terminal", "key": "  TERMINAL__" },
+    { "type": "cpu",      "key": "  CPU_______" },
+    { "type": "gpu",      "key": "  GPU_______" },
+    { "type": "memory",   "key": "  RAM_______" },
+    { "type": "disk",     "key": "  DISK______", "folders": "/" },
+    "break",
+ 
+    //  Pie 
+    { "type": "custom", "format": "{#38;2;204;0;0}  FIREWALL:    {#38;2;255;40;40}ENGAGED{#}" },
+    { "type": "custom", "format": "{#38;2;204;0;0}  CONTAINMENT: {#38;2;255;40;40}ENGAGED{#}" },
+    { "type": "custom", "format": "{#38;2;110;0;0}├─────────────────────────────────────────┤{#}" },
+    { "type": "custom", "format": "{#38;2;110;0;0}  1C 55 FF 7A 1C BD BD E9 7A 1C{#}" },
+    { "type": "custom", "format": "{#38;2;110;0;0}  E9 7A 1C 55 BD E9 BD 1C 1C 7A{#}" },
+    { "type": "custom", "format": "{#38;2;204;0;0}  SERVER INFILTRATED SUCCESSFULLY.{#}" },
+    { "type": "custom", "format": "{#38;2;110;0;0}└─────────────────────────────────────────┘{#}" }
+  ]
+}
+
