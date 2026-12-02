@@ -62,6 +62,7 @@
     { "type": "cpu",      "key": "  CPU_______" },
     { "type": "gpu",      "key": "  GPU_______" },
     { "type": "memory",   "key": "  RAM_______" },
+    { "type": "battery",  "key": "  BATT______" },
     { "type": "disk",     "key": "  DISK______", "folders": "/" },
     "break",
  
